@@ -1,11 +1,15 @@
 # Rex cheatsheet
 
-Shortcuts and commands for [Rex](https://www.superlogical.com/rex/docs), the
-terminal multiplexer, on a Mac. Unofficial, and tested against Rex itself so it
-doesn't list shortcuts or commands that don't exist.
+Mac shortcuts, CLI commands and tmux equivalents for
+[Rex](https://www.superlogical.com/rex), the terminal multiplexer from
+Superlogical. Every shortcut and command is tested against Rex's docs and CLI,
+so nothing here is made up.
 
-- **[Read it here](rex-cheatsheet.md)**: one line per task, with tmux equivalents
-- **[Print it](rex-cheatsheet.pdf)**: two A4 pages
+**[View online](https://usmandroid.github.io/rex-cheatsheet/)** ·
+**[Print the PDF](rex-cheatsheet.pdf)** ·
+**[Markdown, with tmux equivalents](rex-cheatsheet.md)**
+
+[![Page 1 of the Rex cheatsheet, listing keyboard shortcuts](preview.png)](https://usmandroid.github.io/rex-cheatsheet/)
 
 Search it from the terminal:
 
@@ -25,8 +29,8 @@ grep -i zoom rex-cheatsheet.md
 
 ## Change it
 
-Edit `sheet.py`, then run `make`. Don't edit the `.md`, `.html` or `.pdf` files,
-because they are generated from it.
+Edit `sheet.py`, then run `make`. It generates `rex-cheatsheet.md`,
+`index.html`, `rex-cheatsheet.pdf` and `preview.png`, so don't edit those.
 
 ```sh
 make           # rebuild and test
@@ -42,13 +46,13 @@ You need:
 - Rex, with the app open
 - Python 3.9 or later, with no extra packages
 - Google Chrome, to make the PDF (set `CHROME` if it isn't in `/Applications`)
-- tmux and poppler, for the tests: `brew install tmux poppler`
+- poppler, for the preview image and tests, and tmux, for the tests: `brew install poppler tmux`
 
 ## What the tests check
 
 | Content | Checked against |
 | --- | --- |
-| Default shortcuts | [Rex's shortcut reference](https://www.superlogical.com/rex/docs/reference/mac-actions), saved in `reference/` |
+| Default shortcuts | [Rex's shortcut reference](https://www.superlogical.com/rex/docs/reference/mac-actions), downloaded to `reference/` |
 | Action names | The running Rex app |
 | Commands | `rex --help`: subcommand, flags and number of arguments |
 | My bindings | `rex keymap` |
@@ -77,7 +81,6 @@ written by hand.
 
 ## License
 
-[MIT](LICENSE), except `reference/mac-actions.md`. That file is a copy of a page
-from Rex's docs, belongs to Superlogical, and is here only for the tests.
+[MIT](LICENSE)
 
 This project isn't affiliated with or endorsed by Superlogical.

@@ -22,7 +22,7 @@ def norm(key):
     p = re.sub(r"\[Digit(\d)\]", r"\1", key.lower() if "[" not in key[:-1] else key).split("+")
     return "+".join(sorted(p[:-1]) + p[-1:])
 
-DOCS = load_docs(build.DOCS.read_text())
+DOCS = load_docs(build.docs())
 
 def expand(action, key):
     if key.endswith("arrows"): return [(f"{action}.{d}", key.replace("arrows", d)) for d in ("left", "right", "up", "down")]
