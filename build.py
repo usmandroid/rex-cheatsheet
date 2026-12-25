@@ -11,6 +11,8 @@ import sheet
 ROOT = Path(__file__).resolve().parent
 MD, HTML, PDF, PNG = (ROOT / x for x in ("rex-cheatsheet.md", "index.html", "rex-cheatsheet.pdf", "preview.png"))
 REPO = "https://github.com/usmandroid/rex-cheatsheet"
+MOSHI = "https://getmoshi.app/articles/rex-cheatsheet"
+DEVHINTS = "https://devhints.io/rex"
 SITE = "https://usmandroid.github.io/rex-cheatsheet/"
 ABOUT = "Cheatsheet for Rex, the Superlogical terminal: Mac shortcuts, CLI commands and tmux equivalents, tested against Rex itself."
 DOCS = ROOT / "reference" / "mac-actions.md"
@@ -62,6 +64,9 @@ def render_md():
     out += ["# init.lua snippets", ""]
     for title, intro, code in sheet.SNIPPETS:
         out += [f"## {title}", intro, "", "```lua", code, "```", ""]
+    out += ["# Credits", "", f"With thanks to [Moshi's Rex cheat sheet]({MOSHI}) by Joel, and to",
+            f"[Superlogical's Rex docs]({DOCS_URL}).", "",
+            f"See also the [Devhints Rex cheatsheet]({DEVHINTS})."]
     return "\n".join(out).rstrip() + "\n"
 
 CSS = """@page{size:A4 landscape;margin:0}*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -74,7 +79,7 @@ table{width:100%;border-collapse:collapse}td{padding:1.6px 0;border-top:1px soli
 kbd{display:inline-block;min-width:14px;padding:0 3px;margin-left:1.5px;border:1px solid #c5ccd3;border-radius:3px;background:#f6f8fa;font:600 8.4px/12.5px -apple-system,"Helvetica Neue",sans-serif;text-align:center}.k i{color:#59636e;font-style:normal;margin:0 3px 0 5px;font-size:7.5px}
 dl{margin:0}dt{font:600 8.4px/1.3 Menlo,monospace;border-top:1px solid #e4e8ec;padding-top:2px}dd{margin:0 0 2px;color:#424a53}
 pre{margin:0;padding:6px 7px;background:#f6f8fa;border-radius:4px;font:8px/1.4 Menlo,monospace;white-space:pre-wrap}.mine{background:#eef5ff;padding:6px 7px;border-radius:4px}
-footer{color:#59636e;font-size:7.8px;padding-top:5px}.web{display:none}
+footer a{color:inherit}footer{color:#59636e;font-size:7.8px;padding-top:5px}.web{display:none}
 @media screen{body{background:#fff}.page{zoom:1.45;width:auto;max-width:900px;height:auto;margin:0 auto;padding:16px;overflow:visible}main{flex:none;columns:3 235px;column-gap:26px;column-fill:balance}header{flex-wrap:wrap;gap:2px 14px}.web{display:inline}a{color:#0757ba}}"""
 
 def render_html():
@@ -104,9 +109,9 @@ def render_html():
             f'<meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}preview.png">'
             '<meta name="twitter:card" content="summary_large_image">'
             f"<style>{CSS}</style></head><body>"
-            + page("Rex shortcuts", legend, p1, f"Rex for Mac defaults. Source: {DOCS_URL}")
+            + page("Rex shortcuts", legend, p1, f'Rex for Mac defaults. Source: {DOCS_URL} · With thanks to <a href="{MOSHI}">Moshi’s Rex cheat sheet</a>, getmoshi.app')
             + page("Rex command line", "UPPERCASE words are placeholders. Add --help to any command for its options.", p2,
-                   "Full docs: https://www.superlogical.com/rex/docs"
+                   f'Full docs: https://www.superlogical.com/rex/docs · See also <a href="{DEVHINTS}">devhints.io/rex</a>'
                    f'<span class=web> · <a href="rex-cheatsheet.pdf">Printable PDF</a> · <a href="{REPO}">Source on GitHub</a></span>') + "</body></html>\n")
 
 def docs(refresh=False):

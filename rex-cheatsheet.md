@@ -215,3 +215,10 @@ rex.bind("resize/down", "pane.resize",
   { direction = "down" })
 rex.bind("resize/=", "pane.balance")
 ```
+
+# Credits
+
+With thanks to [Moshi's Rex cheat sheet](https://getmoshi.app/articles/rex-cheatsheet) by Joel, and to
+[Superlogical's Rex docs](https://www.superlogical.com/rex/docs/reference/mac-actions).
+
+See also the [Devhints Rex cheatsheet](https://devhints.io/rex).

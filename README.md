@@ -72,11 +72,19 @@ written by hand.
 - [Changelog](https://www.superlogical.com/rex/changelog)
 - [tmux wiki](https://github.com/tmux/tmux/wiki)
 
+## More from the Rex community
+
+- [Devhints Rex cheatsheet](https://devhints.io/rex): another good quick reference, which also covers installing Rex and targeting sessions and panes from scripts
+- [A deep dive into Rex](https://flaviocopes.com/rex/) by Flavio Copes
+- [Rex terminal guide](https://www.vimninja.com/guides/rex-terminal) by VimNinja
+- [rex-config](https://github.com/makyinmars/rex-config): tmux-style keys with a `Ctrl+L` leader and Vim navigation
+- [rexmacs](https://github.com/millionco/rexmacs): Emacs key bindings
+
 ## Acknowledgements
 
+- [Moshi's Rex cheat sheet](https://getmoshi.app/articles/rex-cheatsheet) by Joel, which came first and helped decide what to cover here. It goes further on remote hosts, installing, agents and troubleshooting, so read it too.
 - [Superlogical](https://www.superlogical.com/rex), for Rex and for the docs this cheatsheet is checked against
 - [GitHub's Git cheat sheet](https://education.github.com/git-cheat-sheet-education.pdf), which inspired the printable layout
-- [Moshi's Rex cheat sheet](https://getmoshi.app/articles/rex-cheatsheet), a longer guide that also covers remote hosts and troubleshooting
 - [Claude Code](https://claude.com/claude-code), which helped write the generator and tests
 
 ## License
